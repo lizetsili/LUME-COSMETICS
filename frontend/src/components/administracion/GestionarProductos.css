@@ -1,0 +1,266 @@
+
+/* ===== PANEL DE GESTIÓN DE PRODUCTOS ===== */
+
+.gestionar-productos {
+  width: 100%;
+  margin: 35px auto;
+  box-sizing: border-box;
+}
+
+.gestionar-productos h2 {
+  color: #a9576a;
+  font-size: 27px;
+  font-weight: 700;
+  margin-bottom: 25px;
+  letter-spacing: 0.3px;
+}
+
+.gestionar-productos h3 {
+  color: #8e5260;
+  font-size: 20px;
+  margin-top: 35px;
+  margin-bottom: 18px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid #edcbd3;
+}
+
+/* ===== FORMULARIO ===== */
+
+.formulario-admin {
+  background: #ffffff;
+  padding: 30px;
+  border-radius: 18px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  box-shadow: 0 6px 22px rgba(142, 82, 96, 0.08);
+  border: 1px solid #f3dce1;
+}
+
+.formulario-admin input,
+.formulario-admin select {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 15px 16px;
+  border: 1px solid #ead2d8;
+  border-radius: 11px;
+  font-size: 14px;
+  color: #514047;
+  background: #fffafb;
+  outline: none;
+  transition: all 0.25s ease;
+}
+
+.formulario-admin input:focus,
+.formulario-admin select:focus {
+  border-color: #b76e79;
+  background: #ffffff;
+  box-shadow: 0 0 0 3px rgba(183, 110, 121, 0.12);
+}
+
+.formulario-admin input::placeholder {
+  color: #aa969c;
+}
+
+/* Botón registrar */
+
+.formulario-admin button {
+  grid-column: span 2;
+  background: linear-gradient(135deg, #c17b88, #a9576a);
+  color: white;
+  border: none;
+  padding: 15px;
+  border-radius: 11px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  box-shadow: 0 4px 10px rgba(183, 110, 121, 0.18);
+}
+
+.formulario-admin button:hover {
+  background: linear-gradient(135deg, #a9576a, #91485b);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 14px rgba(183, 110, 121, 0.25);
+}
+
+/* ===== TARJETAS DE PRODUCTOS ===== */
+
+.admin-producto-fila {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  width: 100%;
+  box-sizing: border-box;
+  background: #ffffff;
+  padding: 22px 25px;
+  margin: 14px 0;
+  border-radius: 15px;
+  border: 1px solid #f0dce1;
+  box-shadow: 0 4px 14px rgba(142, 82, 96, 0.06);
+  transition: all 0.25s ease;
+}
+
+.admin-producto-fila:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(142, 82, 96, 0.12);
+  border-color: #dfb5bf;
+}
+
+/* Información */
+
+.admin-producto-info {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 25px;
+  flex-wrap: wrap;
+  min-width: 0;
+}
+
+.admin-producto-info strong {
+  color: #8e5260;
+  font-size: 16px;
+  min-width: 150px;
+}
+
+.admin-producto-info span {
+  color: #79666c;
+  font-size: 14px;
+  background: #fff3f6;
+  padding: 7px 12px;
+  border-radius: 20px;
+}
+
+/* ===== BOTONES DE ACCIONES ===== */
+
+.admin-producto-acciones {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 10px;
+  margin-left: auto;
+  flex-shrink: 0;
+}
+
+.admin-producto-acciones button {
+  background: #b76e79;
+  color: white;
+  border: none;
+  padding: 10px 16px;
+  border-radius: 9px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.admin-producto-acciones button:hover {
+  background: #91485b;
+  transform: translateY(-2px);
+}
+
+/* ===== RESPONSIVE ===== */
+
+@media (max-width: 750px) {
+  .formulario-admin {
+    grid-template-columns: 1fr;
+    padding: 20px;
+  }
+
+  .formulario-admin button {
+    grid-column: span 1;
+  }
+
+  .admin-producto-fila {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .admin-producto-info {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .admin-producto-acciones {
+    margin-left: 0;
+    flex-wrap: wrap;
+  }
+}
+
+@media (max-width: 450px) {
+  .gestionar-productos h2 {
+    font-size: 22px;
+  }
+
+  .admin-producto-acciones {
+    width: 100%;
+  }
+
+  .admin-producto-acciones button {
+    flex: 1;
+  }
+}
+/* VENTANA EMERGENTE DE EDICIÓN */
+.modal-edicion-fondo {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(45, 25, 32, 0.55);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+  padding: 20px;
+}
+
+.modal-edicion {
+  width: 100%;
+  max-width: 550px;
+  max-height: 90vh;
+  overflow-y: auto;
+  background: #fffafb;
+  padding: 30px;
+  border-radius: 22px;
+  box-shadow: 0 15px 45px rgba(0, 0, 0, 0.2);
+  animation: aparecerModal 0.25s ease;
+}
+
+.modal-edicion h2 {
+  color: #a9576a;
+  margin-top: 0;
+  margin-bottom: 8px;
+}
+
+.modal-edicion p {
+  color: #806b72;
+  margin-bottom: 22px;
+}
+
+.modal-edicion .formulario-admin {
+  width: 100%;
+  margin: 0;
+  box-shadow: none;
+}
+
+@keyframes aparecerModal {
+  from {
+    opacity: 0;
+    transform: translateY(20px) scale(0.97);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@media (max-width: 600px) {
+  .modal-edicion {
+    padding: 22px 17px;
+  }
+}

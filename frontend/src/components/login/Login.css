@@ -1,0 +1,434 @@
+
+/* =================================
+   VENTANA PRINCIPAL DEL LOGIN
+================================= */
+
+.login-fondo {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  min-height: 100vh;
+  background: rgba(48, 29, 36, 0.65);
+  backdrop-filter: blur(5px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  box-sizing: border-box;
+  z-index: 9999;
+  overflow-y: auto;
+}
+
+/* =================================
+   CONTENEDOR DEL FORMULARIO
+================================= */
+
+.login-contenedor {
+  position: relative;
+  width: 100%;
+  max-width: 440px;
+  max-height: 92vh;
+  overflow-y: auto;
+  background: #fffafb;
+  border-radius: 25px;
+  padding: 35px;
+  box-sizing: border-box;
+  box-shadow: 0 15px 50px rgba(80, 40, 52, 0.25);
+  animation: aparecerLogin 0.3s ease;
+  border: 1px solid #f1dce2;
+}
+
+@keyframes aparecerLogin {
+  from {
+    opacity: 0;
+    transform: translateY(20px) scale(0.97);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* =================================
+   BOTÓN CERRAR
+================================= */
+
+.login-cerrar {
+  position: absolute;
+  top: 17px;
+  right: 18px;
+  width: 34px;
+  height: 34px;
+  border: none;
+  border-radius: 50%;
+  background: #f9e9ed;
+  color: #a65d6d;
+  font-size: 17px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.login-cerrar:hover {
+  background: #b76e79;
+  color: white;
+  transform: rotate(90deg);
+}
+
+/* =================================
+   LOGO
+================================= */
+
+.login-logo {
+  text-align: center;
+  margin-bottom: 8px;
+}
+
+.login-logo h1 {
+  color: #b76e79;
+  font-family: Georgia, serif;
+  font-size: 38px;
+  letter-spacing: 7px;
+  margin: 0;
+}
+
+.login-logo span {
+  display: block;
+  color: #a9878e;
+  font-size: 10px;
+  letter-spacing: 5px;
+  margin-top: 3px;
+}
+
+.login-subtitulo {
+  text-align: center;
+  color: #a9878e;
+  font-size: 12px;
+  letter-spacing: 1px;
+  margin-bottom: 25px;
+}
+
+/* =================================
+   TÍTULOS
+================================= */
+
+.login-contenedor h2 {
+  text-align: center;
+  color: #704b55;
+  font-family: Georgia, serif;
+  font-size: 25px;
+  margin: 10px 0;
+}
+
+.login-descripcion {
+  text-align: center;
+  color: #a18a90;
+  font-size: 13px;
+  margin-bottom: 22px;
+}
+
+/* =================================
+   PESTAÑAS LOGIN Y REGISTRO
+================================= */
+
+.login-pestanas {
+  display: flex;
+  gap: 8px;
+  padding: 5px;
+  background: #f9edf0;
+  border-radius: 12px;
+  margin-bottom: 23px;
+}
+
+.login-pestanas button {
+  flex: 1;
+  padding: 12px;
+  border: none;
+  border-radius: 9px;
+  background: transparent;
+  color: #9b7780;
+  font-size: 13px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.login-pestanas button:hover {
+  background: #f3dce2;
+}
+
+.pestana-activa {
+  background: #b76e79 !important;
+  color: white !important;
+  box-shadow: 0 3px 8px rgba(183, 110, 121, 0.2);
+}
+
+/* =================================
+   FORMULARIO
+================================= */
+
+.login-contenedor form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.login-contenedor form label {
+  display: block;
+  color: #76545d;
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 7px;
+}
+
+.login-contenedor form input,
+.login-contenedor form select {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 13px 14px;
+  border: 1px solid #ead5da;
+  border-radius: 11px;
+  background: #fff;
+  color: #604b52;
+  font-size: 13px;
+  outline: none;
+  transition: 0.3s;
+}
+
+.login-contenedor form input:focus,
+.login-contenedor form select:focus {
+  border-color: #b76e79;
+  box-shadow: 0 0 0 3px rgba(183, 110, 121, 0.12);
+}
+
+/* =================================
+   CONTRASEÑA
+================================= */
+
+.login-password {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.login-password input {
+  flex: 1;
+  min-width: 0;
+}
+
+.login-password button {
+  border: none;
+  background: #f9e9ed;
+  color: #a65d6d;
+  padding: 12px;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+/* =================================
+   REQUISITOS DE SEGURIDAD
+================================= */
+
+.requisitos-password {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-top: 12px;
+  padding: 14px;
+  background: #fff5f7;
+  border: 1px solid #f0d5dd;
+  border-radius: 12px;
+  text-align: left;
+}
+
+.requisitos-password p {
+  grid-column: 1 / -1;
+  margin: 0 0 5px;
+  color: #805563;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.requisitos-password span {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 8px;
+  background: white;
+  border: 1px solid #f3e3e8;
+  border-radius: 8px;
+  font-size: 11px;
+  line-height: 1.4;
+}
+
+/* =================================
+   CAPTCHA VISUAL
+   Los estilos del juego están
+   en Captcha.css
+================================= */
+
+.captcha-contenedor {
+  text-align: left;
+  margin-bottom: 5px;
+}
+
+.captcha-contenedor label {
+  display: block;
+  color: #76545d;
+  font-size: 13px;
+  font-weight: bold;
+  margin-bottom: 8px;
+}
+
+/* =================================
+   INTENTOS FALLIDOS
+================================= */
+
+.login-intentos {
+  color: #8e5260;
+  font-size: 12px;
+  text-align: left;
+  margin: 0;
+}
+
+/* =================================
+   RECUPERAR CONTRASEÑA
+================================= */
+
+.login-recuperar {
+  background: none;
+  border: none;
+  color: #b76e79;
+  font-size: 12px;
+  text-align: right;
+  cursor: pointer;
+  text-decoration: underline;
+}
+
+.login-ayuda {
+  color: #806c73;
+  font-size: 13px;
+  line-height: 1.7;
+  text-align: center;
+  margin: 5px 0;
+}
+
+.login-volver {
+  background: transparent;
+  border: none;
+  color: #b76e79;
+  font-size: 13px;
+  padding: 10px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.login-volver:hover {
+  color: #985561;
+  text-decoration: underline;
+}
+
+/* =================================
+   MENSAJES
+================================= */
+
+.login-error {
+  background: #fff0f0;
+  color: #c45d68;
+  padding: 11px;
+  border-radius: 9px;
+  font-size: 12px;
+  text-align: center;
+  border: 1px solid #f5d1d5;
+}
+
+.login-mensaje {
+  background: #edf7ef;
+  color: #568565;
+  border: 1px solid #cce5d2;
+  border-radius: 10px;
+  padding: 13px;
+  font-size: 12px;
+  line-height: 1.6;
+  text-align: center;
+}
+
+/* =================================
+   BOTÓN PRINCIPAL
+================================= */
+
+.login-contenedor form button[type="submit"] {
+  width: 100%;
+  padding: 14px;
+  border: none;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #c7838e, #a95f70);
+  color: white;
+  font-size: 14px;
+  font-weight: bold;
+  letter-spacing: 1px;
+  cursor: pointer;
+  box-shadow: 0 5px 15px rgba(183, 110, 121, 0.22);
+  transition: 0.3s;
+}
+
+.login-contenedor form button[type="submit"]:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 18px rgba(183, 110, 121, 0.3);
+}
+
+.login-contenedor form button[type="submit"]:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* =================================
+   PIE
+================================= */
+
+.login-pie {
+  text-align: center;
+  color: #b08d95;
+  font-size: 11px;
+  margin-top: 22px;
+}
+
+/* =================================
+   RESPONSIVE
+================================= */
+
+@media (max-width: 480px) {
+  .login-fondo {
+    padding: 10px;
+  }
+
+  .login-contenedor {
+    padding: 25px 20px;
+    border-radius: 20px;
+  }
+
+  .login-logo h1 {
+    font-size: 32px;
+  }
+
+  .login-contenedor h2 {
+    font-size: 22px;
+  }
+
+  .requisitos-password {
+    grid-template-columns: 1fr;
+  }
+}
+/*PARA EL MENSAJE DE BLOQUEO DE ACCESO* DE MINUTOS*/
+.mensaje-bloqueo {
+  background: #fce4ec;
+  color: #ad1457;
+  border: 1px solid #f1aebf;
+  border-radius: 10px;
+  padding: 12px;
+  margin: 12px 0;
+  text-align: center;
+  font-weight: 600;
+  font-size: 14px;
+}

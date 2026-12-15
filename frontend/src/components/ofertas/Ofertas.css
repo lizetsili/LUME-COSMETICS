@@ -1,0 +1,130 @@
+
+/* =========================
+   SECCIÓN OFERTAS
+========================= */
+
+.ofertas {
+  padding: 70px 8%;
+  text-align: center;
+  background: #f9e9ed;
+}
+
+.ofertas h2 {
+  color: #3d3035;
+  font-size: 32px;
+  margin-bottom: 15px;
+}
+
+.ofertas p {
+  color: #6b5960;
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+/* CONTENEDOR DE OFERTAS */
+
+.ofertas-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 25px;
+  margin-top: 35px;
+}
+
+/* TARJETA DE OFERTA */
+
+.oferta {
+  background: white;
+  padding: 25px;
+  border-radius: 16px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.oferta:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 20px rgba(183, 110, 121, 0.18);
+}
+
+.oferta h3 {
+  color: #b76e79;
+  font-size: 21px;
+  margin-bottom: 12px;
+}
+
+.oferta strong {
+  color: #b76e79;
+  font-size: 23px;
+}
+
+.oferta button {
+  background: #b76e79;
+  color: white;
+  border: none;
+  padding: 11px 22px;
+  border-radius: 25px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.oferta button:hover {
+  background: #985561;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 768px) {
+  .ofertas {
+    padding: 45px 5%;
+  }
+
+  .ofertas h2 {
+    font-size: 25px;
+  }
+
+  .ofertas-grid {
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 15px;
+  }
+
+  .oferta {
+    padding: 18px;
+  }
+}
+
+/* =================================
+   IMÁGENES DE OFERTAS LUMÉ
+================================= */
+
+#ofertas .oferta-imagen {
+  width: 100%;
+  height: 230px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  background: #fffafb;
+  border-radius: 15px;
+}
+
+#ofertas .oferta-imagen img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+  display: block;
+}
+
+
+/* ALINEACIÓN DE IMÁGENES DE OFERTAS */
+
+/* IMÁGENES GRANDES Y ALINEADAS */
+
+.oferta img {
+  display: block;
+  width: 100%;
+  height: 300px;
+  object-fit: cover;
+  object-position: center;
+  margin: 0 auto 18px;
+  border-radius: 12px;
+}

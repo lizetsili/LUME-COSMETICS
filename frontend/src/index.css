@@ -1,0 +1,70 @@
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+}
+
+/* LISTA DE PRODUCTOS EN ADMINISTRACIÓN */
+
+.admin-producto-fila {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  background: white;
+  padding: 18px 22px;
+  margin: 12px 0;
+  border-radius: 12px;
+  border: 1px solid #f0d5dc;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.05);
+}
+
+.admin-producto-info {
+  display: flex;
+  align-items: center;
+  gap: 25px;
+  flex-wrap: wrap;
+}
+
+.admin-producto-info strong {
+  color: #8e5260;
+  min-width: 150px;
+}
+
+.admin-producto-info span {
+  color: #66545a;
+}
+
+.admin-producto-acciones {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.admin-producto-acciones button {
+  background: #b76e79;
+  color: white;
+  border: none;
+  padding: 9px 14px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.admin-producto-acciones button:hover {
+  background: #965563;
+}
+
+@media (max-width: 650px) {
+  .admin-producto-fila {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .admin-producto-info {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+}

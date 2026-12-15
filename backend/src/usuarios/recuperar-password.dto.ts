@@ -1,0 +1,12 @@
+import { IsEmail, IsString, MinLength } from 'class-validator';
+
+export class RecuperarPasswordDto {
+  @IsEmail({}, { message: 'Ingresa un correo electrónico válido.' })
+  correo: string;
+
+  @IsString()
+  @MinLength(8, {
+    message: 'La contraseña debe tener al menos 8 caracteres.',
+  })
+  nuevaPassword: string;
+}

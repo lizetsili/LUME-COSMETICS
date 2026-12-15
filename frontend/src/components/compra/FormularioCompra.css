@@ -1,0 +1,157 @@
+/* Fondo oscuro detrás del formulario */
+.modal-compra {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.55);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  z-index: 200;
+  overflow-y: auto;
+}
+
+/* Cuadro del formulario */
+.contenido-modal-compra {
+  background: white;
+  width: 100%;
+  max-width: 450px;
+  padding: 30px;
+  border-radius: 18px;
+  box-shadow: 0 5px 25px rgba(0, 0, 0, 0.2);
+}
+
+/* Título */
+.contenido-modal-compra h2 {
+  text-align: center;
+  color: #b76e79;
+  margin-bottom: 10px;
+}
+
+/* Descripción */
+.contenido-modal-compra p {
+  text-align: center;
+  color: #777;
+  margin-bottom: 20px;
+}
+
+/* Formulario en columna */
+.contenido-modal-compra form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* Etiquetas */
+.contenido-modal-compra label {
+  display: block;
+  font-weight: bold;
+  color: #3d3035;
+  margin-bottom: 5px;
+}
+
+/* Campos */
+.contenido-modal-compra input,
+.contenido-modal-compra select {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 12px;
+  border: 1px solid #e2c5cc;
+  border-radius: 8px;
+  font-size: 14px;
+  outline: none;
+}
+
+/* Cuando seleccionas un campo */
+.contenido-modal-compra input:focus,
+.contenido-modal-compra select:focus {
+  border-color: #b76e79;
+  box-shadow: 0 0 5px rgba(183, 110, 121, 0.3);
+}
+
+/* Botones */
+.contenido-modal-compra form button {
+  width: 100%;
+  padding: 12px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  margin-top: 5px;
+}
+
+/* RESUMEN DEL PEDIDO */
+.resumen-pedido {
+  margin: 20px 0;
+  padding: 20px;
+  background: #fff8fa;
+  border: 1px solid #f1dce2;
+  border-radius: 15px;
+}
+
+.resumen-pedido h3 {
+  margin: 0 0 18px;
+  color: #8e5260;
+  font-size: 19px;
+}
+
+.resumen-producto,
+.resumen-linea {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin: 12px 0;
+  color: #66545a;
+  font-size: 14px;
+}
+
+.resumen-producto strong,
+.resumen-linea strong {
+  color: #8e5260;
+}
+
+.resumen-pedido hr {
+  border: none;
+  border-top: 1px solid #ead5dc;
+  margin: 15px 0;
+}
+
+.resumen-total {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  color: #8e5260;
+  font-size: 17px;
+}
+
+.resumen-total strong:last-child {
+  color: #b76e79;
+  font-size: 21px;
+}
+
+.mensaje-pedido {
+  margin: 15px 0 0;
+  padding: 12px;
+  background: #f9e9ed;
+  border-radius: 10px;
+  color: #8e5260;
+  font-size: 13px;
+  text-align: center;
+}
+
+/* Adaptación para celulares */
+@media (max-width: 480px) {
+  .resumen-pedido {
+    padding: 15px;
+  }
+
+  .resumen-total {
+    font-size: 15px;
+  }
+
+  .resumen-total strong:last-child {
+    font-size: 19px;
+  }
+}

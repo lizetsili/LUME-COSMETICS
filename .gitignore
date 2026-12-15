@@ -1,0 +1,25 @@
+# Dependencias
+node_modules/
+
+# Archivos generados
+dist/
+build/
+coverage/
+
+# Variables privadas y contraseñas
+.env
+.env.*
+!.env.example
+
+# Archivos sensibles
+*.pem
+*.key
+
+# Registros
+*.log
+logs/
+
+# Configuración del editor
+.vscode/
+.idea/
+.DS_Store

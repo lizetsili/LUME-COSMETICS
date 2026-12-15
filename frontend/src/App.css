@@ -1,0 +1,249 @@
+
+/* =========================
+   ESTILOS GENERALES DE LUMÉ
+========================= */
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #f9e9ed;
+  font-family: Arial, sans-serif;
+  color: #3d3035;
+}
+
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+img {
+  max-width: 100%;
+}
+
+
+/* =========================
+   PANEL DE ADMINISTRACIÓN
+========================= */
+
+.contenido-admin {
+  width: 92%;
+  max-width: 1250px;
+  margin: 35px auto;
+  padding: 35px;
+  background: #fffafb;
+  border: 1px solid #f0d5dc;
+  border-radius: 22px;
+  box-shadow: 0 8px 30px rgba(142, 82, 96, 0.09);
+}
+
+.contenido-admin > h2 {
+  color: #a9576a;
+  font-size: 28px;
+  margin: 0 0 10px;
+}
+
+.contenido-admin > p {
+  color: #806b72;
+  margin-bottom: 28px;
+  font-size: 15px;
+}
+
+/* MENÚ DE ADMINISTRACIÓN */
+
+.admin-menu {
+  display: flex;
+  gap: 12px;
+  padding: 8px;
+  background: #f8e9ed;
+  border-radius: 14px;
+  margin-bottom: 28px;
+  width: fit-content;
+  max-width: 100%;
+}
+
+.admin-menu-boton {
+  border: none;
+  background: transparent;
+  color: #885b67;
+  padding: 13px 22px;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 600;
+  transition: all 0.25s ease;
+}
+
+.admin-menu-boton span {
+  margin-right: 7px;
+}
+
+.admin-menu-boton:hover {
+  background: #f1d6de;
+  color: #8e5260;
+}
+
+.admin-menu-boton.activo {
+  background: linear-gradient(135deg, #c17b88, #a9576a);
+  color: white;
+  box-shadow: 0 4px 10px rgba(183, 110, 121, 0.2);
+}
+
+/* ADAPTACIÓN A CELULARES */
+
+@media (max-width: 600px) {
+  .contenido-admin {
+    width: 95%;
+    padding: 20px 14px;
+    margin: 20px auto;
+  }
+
+  .contenido-admin > h2 {
+    font-size: 23px;
+  }
+
+  .admin-menu {
+    width: 100%;
+    gap: 5px;
+  }
+
+  .admin-menu-boton {
+    flex: 1;
+    padding: 12px 8px;
+    font-size: 12px;
+  }
+}
+.boton-volver-icono {
+  width: 45px;
+  height: 45px;
+  border: none;
+  border-radius: 50%;
+  background: #b76e79;
+  color: white;
+  font-size: 23px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: 0.3s;
+}
+
+.boton-volver-icono:hover {
+  background: #965361;
+  transform: scale(1.08);
+}
+
+/* ENCABEZADO DE ADMINISTRACIÓN Y ESTADÍSTICAS */
+
+.encabezado-admin,
+.encabezado-estadisticas {
+  width: 100%;
+  min-height: 100px;
+  padding: 20px 6%;
+  background: #fffafb;
+  border-bottom: 1px solid #f0d5dc;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  box-shadow: 0 3px 15px rgba(142, 82, 96, 0.06);
+}
+
+.encabezado-admin h1,
+.encabezado-estadisticas h1 {
+  grid-column: 2;
+  grid-row: 1;
+  margin: 0;
+  color: #a9576a;
+  font-size: 27px;
+  letter-spacing: 3px;
+  text-align: center;
+}
+
+.encabezado-admin .boton-volver-icono,
+.encabezado-estadisticas .boton-volver-icono {
+  grid-column: 1;
+  grid-row: 1;
+  justify-self: start;
+  width: 43px;
+  height: 43px;
+  background: #f5e2e7;
+  color: #a9576a;
+  border: 1px solid #edcbd4;
+  font-size: 21px;
+}
+
+.encabezado-admin .boton-volver-icono:hover,
+.encabezado-estadisticas .boton-volver-icono:hover {
+  background: #b76e79;
+  color: white;
+  transform: scale(1.06);
+}
+
+@media (max-width: 600px) {
+  .encabezado-admin,
+  .encabezado-estadisticas {
+    min-height: 85px;
+    padding: 15px;
+  }
+
+  .encabezado-admin h1,
+  .encabezado-estadisticas h1 {
+    font-size: 19px;
+    letter-spacing: 1.5px;
+  }
+
+  .encabezado-admin .boton-volver-icono,
+  .encabezado-estadisticas .boton-volver-icono {
+    width: 38px;
+    height: 38px;
+  }
+}
+
+/* ORGANIZACIÓN DE LA PÁGINA DE ESTADÍSTICAS */
+
+.contenido-estadisticas {
+  width: 92%;
+  max-width: 1150px;
+  margin: 35px auto;
+  padding: 30px;
+  background: #fffafb;
+  border: 1px solid #f0d5dc;
+  border-radius: 22px;
+  box-shadow: 0 8px 30px rgba(142, 82, 96, 0.09);
+}
+
+.contenido-estadisticas > h2 {
+  color: #a9576a;
+  font-size: 27px;
+  margin: 0 0 10px;
+  text-align: center;
+}
+
+.contenido-estadisticas > p {
+  color: #806b72;
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.contenido-estadisticas > * {
+  max-width: 100%;
+}
+
+@media (max-width: 600px) {
+  .contenido-estadisticas {
+    width: 95%;
+    padding: 20px 14px;
+    margin: 20px auto;
+  }
+
+  .contenido-estadisticas > h2 {
+    font-size: 22px;
+  }
+}

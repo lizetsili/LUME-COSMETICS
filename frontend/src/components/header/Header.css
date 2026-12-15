@@ -1,0 +1,207 @@
+
+/* =========================
+   HEADER - LUMÉ COSMETICS
+========================= */
+
+.header {
+  width: 100%;
+  min-height: 85px;
+  padding: 15px 5%;
+  box-sizing: border-box;
+
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 22px;
+
+  background: #fff9fb;
+  box-shadow: 0 4px 18px rgba(183, 110, 121, 0.13);
+
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+/* LOGO */
+
+.header .logo {
+  color: #b76e79;
+  font-size: 30px;
+  font-weight: 800;
+  letter-spacing: 4px;
+  white-space: nowrap;
+}
+
+/* MENÚ */
+
+.header nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 25px;
+}
+
+.header nav a {
+  color: #66545b;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 600;
+  transition: color 0.25s ease;
+  position: relative;
+}
+
+.header nav a:hover {
+  color: #b76e79;
+}
+
+.header nav a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -6px;
+  width: 0;
+  height: 2px;
+  background: #b76e79;
+  transition: width 0.25s ease;
+}
+
+.header nav a:hover::after {
+  width: 100%;
+}
+
+/* USUARIO */
+
+.usuario-header {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.usuario-header span {
+  color: #76545e;
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* BOTONES GENERALES */
+
+.header button {
+  border: none;
+  padding: 11px 17px;
+  border-radius: 25px;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: all 0.25s ease;
+}
+
+/* INICIAR SESIÓN Y CERRAR SESIÓN */
+
+.header .boton-login {
+  background: #f3ccd5;
+  color: #854e59;
+}
+
+.header .boton-login:hover {
+  background: #e8b2bd;
+  transform: translateY(-2px);
+}
+
+/* CARRITO */
+
+.header button.carrito {
+  background: #b76e79;
+  color: white;
+  border: 1px solid #b76e79;
+}
+
+.header button.carrito:hover {
+  background: #985561;
+  transform: translateY(-2px);
+}
+
+/* EFECTO AL PRESIONAR */
+
+.header button:active {
+  transform: scale(0.97);
+}
+
+/* TABLETS */
+
+@media (max-width: 1050px) {
+  .header {
+    grid-template-columns: 1fr auto;
+    gap: 15px;
+  }
+
+  .header nav {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    gap: 20px;
+  }
+
+  .header .logo {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .usuario-header,
+  .header > .boton-login {
+    grid-column: 1;
+    grid-row: 3;
+    justify-self: start;
+  }
+
+  .header button.carrito {
+    grid-column: 2;
+    grid-row: 3;
+  }
+}
+
+/* CELULARES */
+
+@media (max-width: 600px) {
+  .header {
+    padding: 15px 4%;
+    grid-template-columns: 1fr;
+    justify-items: center;
+    gap: 15px;
+  }
+
+  .header .logo {
+    grid-column: 1;
+    grid-row: 1;
+    font-size: 27px;
+  }
+
+  .header nav {
+    grid-column: 1;
+    grid-row: 2;
+    gap: 14px;
+  }
+
+  .header nav a {
+    font-size: 12px;
+  }
+
+  .usuario-header,
+  .header > .boton-login {
+    grid-column: 1;
+    grid-row: 3;
+    justify-self: center;
+  }
+
+  .usuario-header {
+    flex-direction: column;
+  }
+
+  .header button.carrito {
+    grid-column: 1;
+    grid-row: 4;
+  }
+}

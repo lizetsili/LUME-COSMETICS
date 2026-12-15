@@ -1,0 +1,74 @@
+
+.registro-accesos {
+  width: 100%;
+  margin-top: 25px;
+}
+
+.registro-accesos h2 {
+  color: #604b52;
+  margin-bottom: 8px;
+}
+
+.registro-accesos > p {
+  color: #806d73;
+  margin-bottom: 25px;
+}
+
+.registro-vacio {
+  background: #fff5f7;
+  border: 1px dashed #d9a5b2;
+  border-radius: 12px;
+  padding: 35px;
+  text-align: center;
+  color: #806d73;
+}
+
+.registro-vacio span {
+  font-size: 35px;
+}
+
+.tabla-registros {
+  width: 100%;
+  overflow-x: auto;
+  background: white;
+  border-radius: 12px;
+}
+
+.tabla-registros table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 650px;
+}
+
+.tabla-registros th {
+  background: #f3ccd5;
+  color: #604b52;
+  padding: 14px;
+  text-align: left;
+}
+
+.tabla-registros td {
+  padding: 13px;
+  border-bottom: 1px solid #f1e1e5;
+  color: #604b52;
+}
+
+.tabla-registros tr:hover {
+  background: #fff7f9;
+}
+.boton-limpiar-registros {
+  background: #b76e79;
+  color: white;
+  border: none;
+  padding: 11px 18px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: bold;
+  margin-bottom: 18px;
+  transition: 0.3s;
+}
+
+.boton-limpiar-registros:hover {
+  background: #965563;
+  transform: translateY(-2px);
+}

@@ -1,0 +1,78 @@
+
+/* =========================
+   SECCIÓN NOSOTROS
+========================= */
+
+.nosotros {
+  padding: 70px 8%;
+  background: #fff9fb;
+  text-align: center;
+}
+
+.nosotros h2 {
+  color: #3d3035;
+  font-size: 32px;
+  margin-bottom: 25px;
+}
+
+.nosotros p {
+  color: #6b5960;
+  font-size: 16px;
+  line-height: 1.8;
+  max-width: 850px;
+  margin: 0 auto 20px;
+}
+
+/* CONTENIDO */
+
+.nosotros-contenido {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 35px;
+  margin-top: 30px;
+}
+
+.nosotros-texto {
+  flex: 1;
+  min-width: 250px;
+  text-align: left;
+}
+
+.nosotros-imagen {
+  flex: 1;
+  min-width: 250px;
+}
+
+.nosotros-imagen img {
+  width: 100%;
+  max-width: 450px;
+  border-radius: 18px;
+  object-fit: cover;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 768px) {
+  .nosotros {
+    padding: 45px 5%;
+  }
+
+  .nosotros h2 {
+    font-size: 25px;
+  }
+
+  .nosotros p {
+    font-size: 14px;
+  }
+
+  .nosotros-contenido {
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .nosotros-texto {
+    text-align: center;
+  }
+}

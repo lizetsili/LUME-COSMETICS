@@ -1,0 +1,68 @@
+
+const API_URL = 'http://localhost:3000/usuarios';
+
+// REGISTRAR USUARIO
+export async function registrarUsuario(datos) {
+  const respuesta = await fetch(`${API_URL}/registro`, {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify(datos),
+  });
+
+  const resultado = await respuesta.json();
+
+  if (!respuesta.ok) {
+    throw new Error(
+      resultado.message || 'No se pudo registrar el usuario.'
+    );
+  }
+
+  return resultado;
+}
+
+// INICIAR SESIÓN
+export async function iniciarSesion(datos) {
+  const respuesta = await fetch(`${API_URL}/login`, {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify(datos),
+  });
+
+  const resultado = await respuesta.json();
+
+  if (!respuesta.ok) {
+    throw new Error(
+      resultado.message || 'Correo o contraseña incorrectos.'
+    );
+  }
+
+  return resultado;
+}
+
+// RECUPERAR CONTRASEÑA
+export async function recuperarPassword(datos) {
+  const respuesta = await fetch(`${API_URL}/recuperar-password`, {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify({
+      correo: datos.correo,
+      nuevaPassword: datos.nuevaPassword,
+    }),
+  });
+
+  const resultado = await respuesta.json();
+
+  if (!respuesta.ok) {
+    throw new Error(
+      resultado.message || 'No se pudo actualizar la contraseña.'
+    );
+  }
+
+  return resultado;
+}

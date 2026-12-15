@@ -1,0 +1,35 @@
+/* =========================
+   BENEFICIOS
+========================= */
+.beneficios {
+  background: #f9e9ed;
+  padding: 70px 7%;
+  text-align: center;}
+.beneficios h2 {
+  font-size: 32px;
+  color: #3d3035;
+  margin: 15px auto 40px;
+  max-width: 700px;}
+.beneficios-grid {
+  max-width: 1000px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 30px;}
+.beneficio {
+  background: white;
+  padding: 30px 25px;
+  border-radius: 15px;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.06);
+  transition: 0.3s;}
+.beneficio:hover {
+  transform: translateY(-7px);}
+.beneficio-icono {
+  font-size: 40px;
+  margin-bottom: 15px;}
+.beneficio h3 {
+  color: #3d3035;
+  font-size: 20px;}
+.beneficio p {
+  color: #777;
+  line-height: 1.6;}
