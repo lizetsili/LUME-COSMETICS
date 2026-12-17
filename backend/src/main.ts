@@ -42,7 +42,7 @@ app.enableCors({
   const documento = SwaggerModule.createDocument(app, config);
   SwaggerModule.setup('api', app, documento);
 
-  await app.listen(process.env.PORT ?? 3000);
+  await app.listen(process.env.PORT ?? 3000, '0.0.0.0');
 }
 
 void bootstrap();
