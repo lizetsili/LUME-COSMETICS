@@ -24,6 +24,7 @@ import Ofertas from './components/ofertas/Ofertas.jsx';
 import Nosotros from './components/nosotros/Nosotros.jsx';
 import Contacto from './components/contacto/Contacto.jsx';
 import Footer from './components/footer/Footer.jsx';
+import RestablecerPassword from './components/login/restablecercontra/RestablecerPassword.jsx';
 
 import { obtenerProductos, obtenerProductosDesactivados, crearProducto, actualizarProducto, desactivarProductoAPI, reactivarProductoAPI,eliminarProductoDefinitivamenteAPI} from './services/productoService';
 import {
@@ -502,8 +503,6 @@ async function eliminarProductoDefinitivamente(id) {
     setTelefono('');
     setDireccion('');
     setPago('');
-
-    alert('💕 ¡Compra enviada con éxito! 💗');
   }
   // CERRAR SESIÓN Y REGISTRAR SALIDA
 const cerrarSesion = async () => {
@@ -535,7 +534,18 @@ if (usuarioActual) {
   setUsuarioActual(null);
   setLoginAbierto(false);
 }
-
+  // PÁGINA PARA RESTABLECER CONTRASEÑA
+  if (window.location.pathname === '/restablecer-password') {
+    return (
+      <div className="pagina-login">
+        <RestablecerPassword
+          onVolver={() => {
+            window.location.href = '/';
+          }}
+        />
+      </div>
+    );
+  }
   // PÁGINA DE REGISTRO DE ACCESOS
 if (esAdmin && mostrarAdmin && mostrarRegistros) {
   return (

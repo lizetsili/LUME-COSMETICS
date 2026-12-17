@@ -1,4 +1,4 @@
-
+import { useState } from 'react';
 import './FormularioCompra.css';
 
 export default function FormularioCompra({
@@ -17,6 +17,10 @@ export default function FormularioCompra({
   confirmarCompra,
   cancelarCompra,
 }) {
+  const [comprobante, setComprobante] = useState(null);
+  const [vistaPrevia, setVistaPrevia] = useState('');
+  const [mostrarQR, setMostrarQR] = useState(false);
+
   return (
     <div className="modal-compra">
       <div className="contenido-modal-compra">
@@ -118,9 +122,81 @@ export default function FormularioCompra({
             <option value="Efectivo">Efectivo</option>
           </select>
 
-          <button type="submit" className="comprar-carrito">
-            Confirmar pedido
-          </button>
+          {pago === 'QR' && (
+  <div className="seccion-comprobante">
+
+    <h3>Pago mediante QR 💗</h3>
+
+    <p>
+      Total a pagar: Bs. {Number(totalCompra).toFixed(2)}
+    </p>
+
+    <button
+      type="button"
+      className="boton-generar-qr"
+      onClick={() => setMostrarQR(true)}
+    >
+      Generar QR
+    </button>
+
+    {mostrarQR && (
+  <div className="contenedor-qr">
+    <p>Escanea el siguiente código QR para pagar.</p>
+
+    <div className="contenedor-imagen-qr">
+      <img
+        src="/images/qr-bcp.webp"
+        alt="Código QR de pago de LUMÉ COSMETICS"
+        className="imagen-qr-bcp"
+      />
+    </div>
+
+    <strong>
+      Importe: Bs. {Number(totalCompra).toFixed(2)}
+    </strong>
+
+    <p>Realiza el pago y sube tu comprobante.</p>
+  </div>
+)}
+    <h3>Comprobante de pago 💗</h3>
+
+    <p>
+      Total a pagar: Bs. {Number(totalCompra).toFixed(2)}
+    </p>
+
+    <label>Sube tu comprobante:</label>
+
+    <input
+  type="file"
+  accept="image/*"
+  required={pago === 'QR'}
+  onChange={(e) => {
+    const archivo = e.target.files[0];
+
+    if (archivo) {
+      if (!archivo.type.startsWith('image/')) {
+        alert('Selecciona una imagen válida.');
+        return;
+      }
+
+      setComprobante(archivo);
+      setVistaPrevia(URL.createObjectURL(archivo));
+    }
+  }}
+/>
+    {vistaPrevia && (
+      <img
+        src={vistaPrevia}
+        alt="Vista previa del comprobante"
+        className="vista-comprobante"
+      />
+    )}
+  </div>
+)}
+
+<button type="submit" className="comprar-carrito">
+  Confirmar pedido
+</button>
 
           <button
             type="button"

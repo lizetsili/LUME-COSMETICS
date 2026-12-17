@@ -247,3 +247,147 @@ img {
     font-size: 22px;
   }
 }
+
+/* =================================
+   PÁGINA DE RESTABLECIMIENTO
+================================= */
+
+.pagina-login {
+  min-height: 100vh;
+  width: 100%;
+  box-sizing: border-box;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 25px 15px;
+  background: linear-gradient(135deg, #f9e9ed, #fceff2, #f3dce2);
+}
+
+.pagina-login .recuperar-contenido {
+  width: 100%;
+  max-width: 440px;
+  box-sizing: border-box;
+  padding: 35px;
+  background: #fffafb;
+  border: 1px solid #f1dce2;
+  border-radius: 25px;
+  box-shadow: 0 15px 50px rgba(80, 40, 52, 0.18);
+}
+
+.pagina-login h2 {
+  color: #704b55;
+  text-align: center;
+  font-family: Georgia, serif;
+  font-size: 25px;
+  margin: 10px 0 20px;
+}
+
+.pagina-login .login-ayuda {
+  color: #806c73;
+  font-size: 13px;
+  line-height: 1.7;
+  text-align: center;
+  margin-bottom: 22px;
+}
+
+.pagina-login .login-campo {
+  margin-bottom: 16px;
+}
+
+.pagina-login .login-campo label {
+  display: block;
+  color: #76545d;
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 7px;
+}
+
+.pagina-login .login-campo input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 13px 14px;
+  border: 1px solid #ead5da;
+  border-radius: 11px;
+  background: white;
+  color: #604b52;
+  font-size: 13px;
+  outline: none;
+}
+
+.pagina-login .login-campo input:focus {
+  border-color: #b76e79;
+  box-shadow: 0 0 0 3px rgba(183, 110, 121, 0.12);
+}
+
+.pagina-login .login-password {
+  display: flex;
+  gap: 8px;
+}
+
+.pagina-login .login-password input {
+  flex: 1;
+  min-width: 0;
+}
+
+.pagina-login .login-password button {
+  border: none;
+  background: #f9e9ed;
+  color: #a65d6d;
+  padding: 10px;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.pagina-login .requisitos-password {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin: 12px 0;
+  padding: 14px;
+  background: #fff5f7;
+  border: 1px solid #f0d5dd;
+  border-radius: 12px;
+}
+
+.pagina-login .requisitos-password p {
+  grid-column: 1 / -1;
+  margin: 0;
+  font-size: 12px;
+}
+
+.pagina-login .requisitos-password p:not(:first-child) {
+  color: #806c73;
+}
+
+.pagina-login .login-boton {
+  width: 100%;
+  padding: 14px;
+  border: none;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #c7838e, #a95f70);
+  color: white;
+  font-size: 13px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.pagina-login .login-volver {
+  display: block;
+  width: 100%;
+  margin-top: 12px;
+}
+
+.pagina-login .login-error,
+.pagina-login .login-mensaje {
+  margin: 12px 0;
+}
+
+@media (max-width: 480px) {
+  .pagina-login .recuperar-contenido {
+    padding: 25px 20px;
+  }
+
+  .pagina-login .requisitos-password {
+    grid-template-columns: 1fr;
+  }
+}

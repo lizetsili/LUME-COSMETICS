@@ -43,18 +43,45 @@ export async function iniciarSesion(datos) {
   return resultado;
 }
 
-// RECUPERAR CONTRASEÑA
-export async function recuperarPassword(datos) {
-  const respuesta = await fetch(`${API_URL}/recuperar-password`, {
-    method: 'POST',
-    headers: {
-      'Content-Type': 'application/json',
-    },
-    body: JSON.stringify({
-      correo: datos.correo,
-      nuevaPassword: datos.nuevaPassword,
-    }),
-  });
+// SOLICITAR ENLACE DE RECUPERACIÓN
+export async function solicitarRestablecimiento(correo) {
+  const respuesta = await fetch(
+    `${API_URL}/solicitar-restablecimiento`,
+    {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({ correo }),
+    }
+  );
+
+  const resultado = await respuesta.json();
+
+  if (!respuesta.ok) {
+    throw new Error(
+      resultado.message || 'No se pudo enviar el correo.'
+    );
+  }
+
+  return resultado;
+}
+
+// RESTABLECER CONTRASEÑA CON EL ENLACE
+export async function restablecerPassword(datos) {
+  const respuesta = await fetch(
+    `${API_URL}/restablecer-password`,
+    {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({
+        token: datos.token,
+        nuevaPassword: datos.nuevaPassword,
+      }),
+    }
+  );
 
   const resultado = await respuesta.json();
 

@@ -28,6 +28,11 @@ export default function Carrito({
     0
   );
 
+  const cerrarCarrito = () => {
+    setMostrarConfirmacion(false);
+    setCarritoAbierto(false);
+  };
+
   const continuarCompra = () => {
     setMostrarConfirmacion(false);
     setCarritoAbierto(false);
@@ -37,25 +42,29 @@ export default function Carrito({
   return (
     <div
       className="carrito-fondo"
-      onClick={() => setCarritoAbierto(false)}
+      onClick={cerrarCarrito}
     >
       <aside
         className="carrito-mensaje"
         onClick={(e) => e.stopPropagation()}
+        onMouseLeave={cerrarCarrito}
       >
         <div className="carrito-encabezado">
           <h3>🛍️ Mi carrito</h3>
+
           <button
             type="button"
             className="carrito-x"
-            onClick={() => setCarritoAbierto(false)}
+            onClick={cerrarCarrito}
           >
             ×
           </button>
         </div>
 
         {carrito.length === 0 ? (
-          <p className="carrito-vacio">Tu carrito está vacío 💗</p>
+          <p className="carrito-vacio">
+            Tu carrito está vacío 💗
+          </p>
         ) : (
           <>
             <div className="carrito-lista">
@@ -137,10 +146,7 @@ export default function Carrito({
         <button
           type="button"
           className="cerrar-carrito"
-          onClick={() => {
-            setMostrarConfirmacion(false);
-            setCarritoAbierto(false);
-          }}
+          onClick={cerrarCarrito}
         >
           Seguir comprando
         </button>

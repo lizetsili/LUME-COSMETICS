@@ -1,8 +1,9 @@
-/* Fondo oscuro detrás del formulario */
+
+/* FONDO DEL MODAL */
 .modal-compra {
   position: fixed;
   inset: 0;
-  background: rgba(0, 0, 0, 0.55);
+  background: rgba(45, 30, 35, 0.60);
   display: flex;
   justify-content: center;
   align-items: center;
@@ -11,88 +12,47 @@
   overflow-y: auto;
 }
 
-/* Cuadro del formulario */
+/* CONTENEDOR */
 .contenido-modal-compra {
-  background: white;
+  background: #fff;
   width: 100%;
-  max-width: 450px;
+  max-width: 520px;
+  max-height: 90vh;
+  overflow-y: auto;
+  box-sizing: border-box;
   padding: 30px;
-  border-radius: 18px;
-  box-shadow: 0 5px 25px rgba(0, 0, 0, 0.2);
+  border-radius: 20px;
+  box-shadow: 0 10px 35px rgba(70, 35, 45, 0.20);
 }
 
-/* Título */
+/* ENCABEZADO */
 .contenido-modal-compra h2 {
   text-align: center;
   color: #b76e79;
-  margin-bottom: 10px;
+  margin: 0 0 8px;
+  font-size: 25px;
 }
 
-/* Descripción */
-.contenido-modal-compra p {
+.contenido-modal-compra > p {
   text-align: center;
-  color: #777;
-  margin-bottom: 20px;
-}
-
-/* Formulario en columna */
-.contenido-modal-compra form {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
-
-/* Etiquetas */
-.contenido-modal-compra label {
-  display: block;
-  font-weight: bold;
-  color: #3d3035;
-  margin-bottom: 5px;
-}
-
-/* Campos */
-.contenido-modal-compra input,
-.contenido-modal-compra select {
-  display: block;
-  width: 100%;
-  box-sizing: border-box;
-  padding: 12px;
-  border: 1px solid #e2c5cc;
-  border-radius: 8px;
+  color: #88777c;
+  margin: 0 0 22px;
   font-size: 14px;
-  outline: none;
 }
 
-/* Cuando seleccionas un campo */
-.contenido-modal-compra input:focus,
-.contenido-modal-compra select:focus {
-  border-color: #b76e79;
-  box-shadow: 0 0 5px rgba(183, 110, 121, 0.3);
-}
-
-/* Botones */
-.contenido-modal-compra form button {
-  width: 100%;
-  padding: 12px;
-  border: none;
-  border-radius: 8px;
-  cursor: pointer;
-  margin-top: 5px;
-}
-
-/* RESUMEN DEL PEDIDO */
+/* RESUMEN */
 .resumen-pedido {
-  margin: 20px 0;
-  padding: 20px;
+  margin: 20px 0 25px;
+  padding: 22px;
   background: #fff8fa;
   border: 1px solid #f1dce2;
-  border-radius: 15px;
+  border-radius: 16px;
 }
 
 .resumen-pedido h3 {
   margin: 0 0 18px;
   color: #8e5260;
-  font-size: 19px;
+  font-size: 18px;
 }
 
 .resumen-producto,
@@ -100,8 +60,8 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: 12px;
-  margin: 12px 0;
+  gap: 15px;
+  margin: 13px 0;
   color: #66545a;
   font-size: 14px;
 }
@@ -109,12 +69,13 @@
 .resumen-producto strong,
 .resumen-linea strong {
   color: #8e5260;
+  white-space: nowrap;
 }
 
 .resumen-pedido hr {
   border: none;
   border-top: 1px solid #ead5dc;
-  margin: 15px 0;
+  margin: 17px 0;
 }
 
 .resumen-total {
@@ -123,16 +84,17 @@
   align-items: center;
   gap: 12px;
   color: #8e5260;
-  font-size: 17px;
+  font-size: 16px;
 }
 
 .resumen-total strong:last-child {
   color: #b76e79;
-  font-size: 21px;
+  font-size: 22px;
+  white-space: nowrap;
 }
 
 .mensaje-pedido {
-  margin: 15px 0 0;
+  margin: 18px 0 0;
   padding: 12px;
   background: #f9e9ed;
   border-radius: 10px;
@@ -141,17 +103,177 @@
   text-align: center;
 }
 
-/* Adaptación para celulares */
+/* FORMULARIO */
+.contenido-modal-compra form {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.contenido-modal-compra label {
+  display: block;
+  font-weight: 600;
+  color: #49383e;
+  margin-top: 8px;
+  font-size: 14px;
+}
+
+.contenido-modal-compra input,
+.contenido-modal-compra select {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 13px;
+  border: 1px solid #e8cbd2;
+  border-radius: 10px;
+  font-size: 14px;
+  color: #49383e;
+  background: #fff;
+  outline: none;
+}
+
+.contenido-modal-compra input:focus,
+.contenido-modal-compra select:focus {
+  border-color: #b76e79;
+  box-shadow: 0 0 0 3px rgba(183, 110, 121, 0.12);
+}
+
+/* SECCIÓN DEL COMPROBANTE QR */
+.seccion-comprobante {
+  margin-top: 15px;
+  padding: 18px;
+  background: #fff8fa;
+  border: 1px solid #f1dce2;
+  border-radius: 14px;
+}
+
+.seccion-comprobante h3 {
+  color: #8e5260;
+  margin: 0 0 12px;
+}
+
+.vista-comprobante {
+  display: block;
+  max-width: 100%;
+  max-height: 220px;
+  object-fit: contain;
+  margin: 15px auto 0;
+  border-radius: 10px;
+}
+
+/* BOTONES */
+.contenido-modal-compra form button {
+  width: 100%;
+  padding: 14px;
+  border: none;
+  border-radius: 25px;
+  cursor: pointer;
+  margin-top: 10px;
+  font-size: 15px;
+  font-weight: 600;
+  transition: 0.2s;
+}
+
+.comprar-carrito {
+  background: #b76e79;
+  color: white;
+}
+
+.comprar-carrito:hover {
+  background: #9f5965;
+}
+
+.cerrar-carrito {
+  background: #f5e8eb;
+  color: #8e5260;
+}
+
+.cerrar-carrito:hover {
+  background: #ecd5dc;
+}
+
+/* CELULARES */
 @media (max-width: 480px) {
-  .resumen-pedido {
-    padding: 15px;
+  .modal-compra {
+    padding: 10px;
   }
 
-  .resumen-total {
-    font-size: 15px;
+  .contenido-modal-compra {
+    padding: 20px;
+    max-height: 94vh;
+  }
+
+  .resumen-pedido {
+    padding: 16px;
   }
 
   .resumen-total strong:last-child {
     font-size: 19px;
   }
+}
+/* BOTÓN GENERAR QR */
+.boton-generar-qr {
+  background: #b76e79;
+  color: white;
+  padding: 13px;
+  border: none;
+  border-radius: 25px;
+  font-size: 15px;
+  font-weight: bold;
+  cursor: pointer;
+  margin: 12px 0;
+  transition: 0.3s;
+}
+
+.boton-generar-qr:hover {
+  background: #965461;
+}
+
+/* CONTENEDOR DEL QR */
+.contenedor-qr {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  margin-top: 18px;
+  padding: 20px;
+  background: #fff8fa;
+  border: 1px solid #f1dce2;
+  border-radius: 15px;
+  text-align: center;
+}
+
+.qr-pendiente {
+  width: 190px;
+  height: 190px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 15px;
+  box-sizing: border-box;
+  background: white;
+  border: 2px dashed #d8a6b0;
+  border-radius: 12px;
+  color: #8e5260;
+  font-size: 13px;
+}
+
+.contenedor-qr strong {
+  color: #b76e79;
+  font-size: 19px;
+}
+.contenedor-imagen-qr {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  margin: 15px 0;
+}
+
+.imagen-qr-bcp {
+  width: 100%;
+  max-width: 300px;
+  height: auto;
+  object-fit: contain;
+  border-radius: 12px;
 }

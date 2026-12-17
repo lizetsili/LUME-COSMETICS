@@ -2,11 +2,12 @@
 import { useEffect, useState } from 'react';
 import {
   registrarUsuario,
-  iniciarSesion,
-  recuperarPassword
+  iniciarSesion
 } from '../../services/authService';
 import './Login.css';
 import './Captcha.css';
+import RecuperarPassword from './contraseña/RecuperarPassword.jsx';
+
 
 const productos = [
   { id: 'labial', nombre: 'labial', imagen: '/images/captcha/labial.jpg' },
@@ -165,7 +166,7 @@ console.log('Duración asignada:', duracion);
     }
   }
 
-  // Evaluación de contraseña
+  //contraseña
   const tieneMayuscula = /[A-Z]/.test(password);
   const tieneMinuscula = /[a-z]/.test(password);
   const tieneNumero = /[0-9]/.test(password);
@@ -211,48 +212,6 @@ console.log('Duración asignada:', duracion);
 
     if (!correo.trim()) {
       setError('Ingresa tu correo electrónico.');
-      return;
-    }
-    // ES PARA RECUPERAR CONTRASEÑA
-    if (modo === 'recuperar') {
-      const correoBuscado = correo.trim().toLowerCase();
-
-      if (!password || password.length < 8) {
-        setError('Ingresa una nueva contraseña de al menos 8 caracteres.');
-        return;
-      }
-      const nuevaEsFuerte =
-        /[A-Z]/.test(password) &&
-        /[a-z]/.test(password) &&
-        /[0-9]/.test(password) &&
-        /[^A-Za-z0-9]/.test(password);
-
-      if (!nuevaEsFuerte) {
-        setError('La nueva contraseña debe ser segura.');
-        return;
-      }
-
-      try {
-        const resultado = await recuperarPassword({
-          correo: correoBuscado,
-          nuevaPassword: password
-        });
-
-        setMensaje(resultado.mensaje);
-        setPassword('');
-        setModo('login');
-
-        // Reiniciar intentos fallidos y desbloquear la cuenta
-        setIntentosFallidos(0);
-        setBloqueado(false);
-
-        // Reiniciar CAPTCHA
-        setCaptchaVerificado(false);
-        reiniciarCaptcha();
-      } catch (error) {
-        setError(error.message || 'No se pudo actualizar la contraseña.');
-      }
-
       return;
     }
 
@@ -348,7 +307,6 @@ console.log('Duración asignada:', duracion);
       }
     }
   }
-
   // CIERRE DE manejarEnvio
   return (
     <div className="login-fondo">
@@ -405,260 +363,231 @@ console.log('Duración asignada:', duracion);
             </button>
           </div>
         )}
+        
+{modo === 'recuperar' ? (
+  <RecuperarPassword
+    correoInicial={correo}
+    onVolver={() => cambiarModo('login')}
+    onExito={(correoRecuperado, mensajeExito) => {
+      setCorreo(correoRecuperado);
+      setModo('login');
+      setMensaje(mensajeExito);
+      setPassword('');
+      setIntentosFallidos(0);
+      setBloqueado(false);
+      reiniciarCaptcha();
+    }}
+  />
+) : (
+  <form onSubmit={manejarEnvio}>
+    {modo === 'registro' && (
+      <div className="login-campo">
+        <label>Nombre completo</label>
+        <input
+          type="text"
+          placeholder="Tu nombre"
+          value={nombre}
+          onChange={(e) => setNombre(e.target.value)}
+          required
+        />
+      </div>
+    )}
 
-        <form onSubmit={manejarEnvio}>
-          {modo === 'registro' && (
-            <div className="login-campo">
-              <label>Nombre completo</label>
-              <input
-                type="text"
-                placeholder="Tu nombre"
-                value={nombre}
-                onChange={(e) => setNombre(e.target.value)}
-                required
-              />
-            </div>
-          )}
+    <div className="login-campo">
+      <label>Correo electrónico</label>
+      <input
+        type="email"
+        placeholder="ejemplo@gmail.com"
+        value={correo}
+        onChange={(e) => {
+          setCorreo(e.target.value);
+          setMensaje('');
+        }}
+        required
+      />
+    </div>
 
-          <div className="login-campo">
-            <label>Correo electrónico</label>
-            <input
-              type="email"
-              placeholder="ejemplo@gmail.com"
-              value={correo}
-              onChange={(e) => {
-                setCorreo(e.target.value);
-                setMensaje('');
-              }}
-              required
-            />
+    <div className="login-campo">
+      <label>Contraseña</label>
+      <div className="login-password">
+        <input
+          type={mostrarPassword ? 'text' : 'password'}
+          placeholder="Mínimo 8 caracteres"
+          value={password}
+          onChange={(e) => setPassword(e.target.value)}
+          required
+        />
+        <button
+          type="button"
+          onClick={() => setMostrarPassword(!mostrarPassword)}
+        >
+          {mostrarPassword ? 'Ocultar' : 'Ver'}
+        </button>
+      </div>
+
+      {modo === 'registro' && password.length > 0 && (
+        <>
+          <p style={{
+            fontSize: '12px',
+            textAlign: 'left',
+            marginTop: '8px',
+            color: colorNivel
+          }}>
+            Seguridad de contraseña: <strong>{nivel}</strong>
+          </p>
+
+          <div className="requisitos-password">
+            <p>Tu contraseña debe contener:</p>
+            <span style={{ color: password.length >= 8 ? '#72A98A' : '#E57373' }}>
+              {password.length >= 8 ? '✓' : '○'} Mínimo 8 caracteres
+            </span>
+            <span style={{ color: tieneMayuscula ? '#72A98A' : '#E57373' }}>
+              {tieneMayuscula ? '✓' : '○'} Una letra mayúscula
+            </span>
+            <span style={{ color: tieneMinuscula ? '#72A98A' : '#E57373' }}>
+              {tieneMinuscula ? '✓' : '○'} Una letra minúscula
+            </span>
+            <span style={{ color: tieneNumero ? '#72A98A' : '#E57373' }}>
+              {tieneNumero ? '✓' : '○'} Un número
+            </span>
+            <span style={{ color: tieneEspecial ? '#72A98A' : '#E57373' }}>
+              {tieneEspecial ? '✓' : '○'} Un símbolo (!, @, #, $)
+            </span>
+          </div>
+        </>
+      )}
+    </div>
+
+    {modo === 'registro' && (
+      <div className="login-campo">
+        <label>Confirmar contraseña</label>
+        <div className="login-password">
+          <input
+            type={mostrarPassword ? 'text' : 'password'}
+            placeholder="Vuelve a escribir tu contraseña"
+            value={confirmarPassword}
+            onChange={(e) => setConfirmarPassword(e.target.value)}
+            required
+          />
+        </div>
+      </div>
+    )}
+
+    {modo === 'login' && (
+      <>
+        <div className="captcha-contenedor captcha-juego">
+          <label>Verificación de seguridad</label>
+
+          <div className="captcha-instruccion">
+            <strong>
+              {captchaVerificado
+                ? '¡Excelente! Encontraste todas las parejas.'
+                : captchaMemorizando
+                  ? 'Memoriza los productos y sus posiciones.'
+                  : 'Encuentra las 4 parejas de productos iguales.'}
+            </strong>
+            <span>
+              {captchaVerificado
+                ? 'Verificación completada.'
+                : captchaMemorizando
+                  ? 'Tienes unos segundos para observar.'
+                  : `Parejas encontradas: ${captchaParejas.length} de 4`}
+            </span>
           </div>
 
-          {(modo === 'login' || modo === 'registro' || modo === 'recuperar') && (
-            <div className="login-campo">
-              <label>Contraseña</label>
+          <div className="captcha-grid">
+            {captchaCartas.map((carta) => {
+              const estaSeleccionada = captchaSeleccionadas.includes(carta.cartaId);
+              const estaEncontrada = captchaParejas.includes(carta.id);
+              const mostrarImagen =
+                captchaMemorizando || estaSeleccionada || estaEncontrada;
 
-              <div className="login-password">
-                <input
-                  type={mostrarPassword ? 'text' : 'password'}
-                  placeholder={
-                    modo === 'recuperar'
-                      ? 'Escribe tu nueva contraseña'
-                      : 'Mínimo 8 caracteres'
-                  }
-                  value={password}
-                  onChange={(e) => setPassword(e.target.value)}
-                  required
-                />
-
+              return (
                 <button
+                  key={carta.cartaId}
                   type="button"
-                  onClick={() => setMostrarPassword(!mostrarPassword)}
+                  className={`captcha-carta ${
+                    mostrarImagen ? 'captcha-carta-visible' : ''
+                  } ${estaEncontrada ? 'captcha-carta-encontrada' : ''}`}
+                  onClick={() => seleccionarCarta(carta)}
+                  disabled={
+                    bloqueado ||
+                    captchaMemorizando ||
+                    captchaVerificado ||
+                    estaEncontrada ||
+                    captchaSeleccionadas.length === 2
+                  }
+                  aria-label={mostrarImagen ? carta.nombre : 'Tarjeta oculta'}
                 >
-                  {mostrarPassword ? 'Ocultar' : 'Ver'}
+                  {mostrarImagen ? (
+                    <img src={carta.imagen} alt={carta.nombre} />
+                  ) : (
+                    <span className="captcha-reverso">L</span>
+                  )}
                 </button>
-              </div>
+              );
+            })}
+          </div>
 
-              {(modo === 'registro' || modo === 'recuperar') && password.length > 0 && (
-                <>
-                  <p
-                    style={{
-                      fontSize: '12px',
-                      textAlign: 'left',
-                      marginTop: '8px',
-                      color: colorNivel
-                    }}
-                  >
-                    Seguridad de contraseña: <strong>{nivel}</strong>
-                  </p>
+          <div className="captcha-acciones">
+            <span className="captcha-ayuda">
+              {captchaMemorizando
+                ? 'Observa con atención…'
+                : captchaVerificado
+                  ? 'Ya puedes ingresar.'
+                  : 'Toca dos tarjetas iguales.'}
+            </span>
 
-                  <div className="requisitos-password">
-                    <p>Tu contraseña debe contener:</p>
-
-                    <span style={{ color: password.length >= 8 ? '#72A98A' : '#E57373' }}>
-                      {password.length >= 8 ? '✓' : '○'} Mínimo 8 caracteres
-                    </span>
-
-                    <span style={{ color: tieneMayuscula ? '#72A98A' : '#E57373' }}>
-                      {tieneMayuscula ? '✓' : '○'} Una letra mayúscula
-                    </span>
-
-                    <span style={{ color: tieneMinuscula ? '#72A98A' : '#E57373' }}>
-                      {tieneMinuscula ? '✓' : '○'} Una letra minúscula
-                    </span>
-
-                    <span style={{ color: tieneNumero ? '#72A98A' : '#E57373' }}>
-                      {tieneNumero ? '✓' : '○'} Un número
-                    </span>
-
-                    <span style={{ color: tieneEspecial ? '#72A98A' : '#E57373' }}>
-                      {tieneEspecial ? '✓' : '○'} Un símbolo (!, @, #, $)
-                    </span>
-                  </div>
-                </>
-              )}
-            </div>
-          )}
-
-          {modo === 'registro' && (
-            <div className="login-campo">
-              <label>Confirmar contraseña</label>
-
-              <div className="login-password">
-                <input
-                  type={mostrarPassword ? 'text' : 'password'}
-                  placeholder="Vuelve a escribir tu contraseña"
-                  value={confirmarPassword}
-                  onChange={(e) => setConfirmarPassword(e.target.value)}
-                  required
-                />
-              </div>
-            </div>
-          )}
-
-          {modo === 'login' && (
-            <>
-              <div className="captcha-contenedor captcha-juego">
-                <label>Verificación de seguridad</label>
-
-                <div className="captcha-instruccion">
-                  <strong>
-                    {captchaVerificado
-                      ? '¡Excelente! Encontraste todas las parejas.'
-                      : captchaMemorizando
-                        ? 'Memoriza los productos y sus posiciones.'
-                        : 'Encuentra las 4 parejas de productos iguales.'}
-                  </strong>
-
-                  <span>
-                    {captchaVerificado
-                      ? 'Verificación completada.'
-                      : captchaMemorizando
-                        ? 'Tienes unos segundos para observar.'
-                        : `Parejas encontradas: ${captchaParejas.length} de 4`}
-                  </span>
-                </div>
-
-                <div className="captcha-grid">
-                  {captchaCartas.map((carta) => {
-                    const estaSeleccionada = captchaSeleccionadas.includes(carta.cartaId);
-                    const estaEncontrada = captchaParejas.includes(carta.id);
-                    const mostrarImagen =
-                      captchaMemorizando || estaSeleccionada || estaEncontrada;
-
-                    return (
-                      <button
-                        key={carta.cartaId}
-                        type="button"
-                        className={`captcha-carta ${
-                          mostrarImagen ? 'captcha-carta-visible' : ''
-                        } ${estaEncontrada ? 'captcha-carta-encontrada' : ''}`}
-                        onClick={() => seleccionarCarta(carta)}
-                        disabled={
-                          bloqueado ||
-                          captchaMemorizando ||
-                          captchaVerificado ||
-                          estaEncontrada ||
-                          captchaSeleccionadas.length === 2
-                        }
-                        aria-label={
-                          mostrarImagen ? carta.nombre : 'Tarjeta oculta'
-                        }
-                      >
-                        {mostrarImagen ? (
-                          <img src={carta.imagen} alt={carta.nombre} />
-                        ) : (
-                          <span className="captcha-reverso">L</span>
-                        )}
-                      </button>
-                    );
-                  })}
-                </div>
-
-                <div className="captcha-acciones">
-                  <span className="captcha-ayuda">
-                    {captchaMemorizando
-                      ? 'Observa con atención…'
-                      : captchaVerificado
-                        ? 'Ya puedes ingresar.'
-                        : 'Toca dos tarjetas iguales.'}
-                  </span>
-
-                  <button
-                    type="button"
-                    className="captcha-reiniciar"
-                    onClick={reiniciarCaptcha}
-                    disabled={bloqueado}
-                  >
-                    ↻ Reiniciar
-                  </button>
-                </div>
-              </div>
-
-              <p className="login-intentos">
-                Intentos fallidos: {intentosFallidos} de 3
-              </p>
-
-              <button
-                type="button"
-                className="login-recuperar"
-                onClick={() => cambiarModo('recuperar')}
-              >
-                ¿Olvidaste tu contraseña?
-              </button>
-            </>
-          )}
-
-          {modo === 'recuperar' && (
-            <p className="login-ayuda">
-              Escribe el correo electrónico que utilizaste al crear tu cuenta.
-            </p>
-          )}
-
-          {error && (
-            <p className="login-error" role="alert">
-              {error}
-            </p>
-          )}
-          {bloqueado && (
-  <p className="mensaje-bloqueo">
-    Acceso bloqueado. Intenta nuevamente en{' '}
-    {String(Math.floor(segundosRestantes / 60)).padStart(2, '0')}:
-    {String(segundosRestantes % 60).padStart(2, '0')}
-  </p>
-)}
-
-          {mensaje && (
-            <p className="login-mensaje" role="status">
-              {mensaje}
-            </p>
-          )}
-
-          <button
-            type="submit"
-            className="login-boton"
-            disabled={modo === 'login' && bloqueado}
-          >
-            {bloqueado && modo === 'login'
-              ? 'CUENTA BLOQUEADA'
-              : modo === 'login'
-                ? 'INGRESAR'
-                : modo === 'registro'
-                  ? 'CREAR CUENTA'
-                  : 'ENVIAR INSTRUCCIONES'}
-          </button>
-
-          {modo === 'recuperar' && (
             <button
               type="button"
-              className="login-volver"
-              onClick={() => cambiarModo('login')}
+              className="captcha-reiniciar"
+              onClick={reiniciarCaptcha}
+              disabled={bloqueado}
             >
-              ← Volver a iniciar sesión
+              ↻ Reiniciar
             </button>
-          )}
-        </form>
+          </div>
+        </div>
 
+        <p className="login-intentos">
+          Intentos fallidos: {intentosFallidos} de 3
+        </p>
+
+        <button
+          type="button"
+          className="login-recuperar"
+          onClick={() => cambiarModo('recuperar')}
+        >
+          ¿Olvidaste tu contraseña?
+        </button>
+      </>
+    )}
+
+    {error && <p className="login-error" role="alert">{error}</p>}
+
+    {bloqueado && (
+      <p className="mensaje-bloqueo">
+        Acceso bloqueado. Intenta nuevamente en{' '}
+        {String(Math.floor(segundosRestantes / 60)).padStart(2, '0')}:
+        {String(segundosRestantes % 60).padStart(2, '0')}
+      </p>
+    )}
+
+    {mensaje && <p className="login-mensaje" role="status">{mensaje}</p>}
+
+    <button
+      type="submit"
+      className="login-boton"
+      disabled={modo === 'login' && bloqueado}
+    >
+      {bloqueado && modo === 'login'
+        ? 'CUENTA BLOQUEADA'
+        : modo === 'login'
+          ? 'INGRESAR'
+          : 'CREAR CUENTA'}
+    </button>
+  </form>
+)}
         <p className="login-pie">
           Gracias por elegir LUMÉ COSMETICS
         </p>
