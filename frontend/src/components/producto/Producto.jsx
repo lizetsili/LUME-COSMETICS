@@ -11,6 +11,13 @@ function Producto({
   agregarAlCarrito,
 }) {
   const [productoSeleccionado, setProductoSeleccionado] = useState(null);
+  const obtenerImagen = (imagen) => {
+  if (!imagen) return '';
+
+  if (imagen.startsWith('http')) return imagen;
+
+  return `https://lume-cosmetics-backend.onrender.com${imagen.startsWith('/') ? '' : '/'}${imagen}`;
+};
 
   const productosFiltrados = productos.filter(
     (producto) =>
@@ -73,7 +80,7 @@ function Producto({
         ) : (
           productosFiltrados.map((producto) => (
             <div className="producto" key={producto.id}>
-              <img src={`https://lume-cosmetics-backend.onrender.com${producto.imagen}`} alt={producto.nombre}/>
+             <img src={obtenerImagen(producto.imagen)} alt={producto.nombre} />
 
               <h3>{producto.nombre}</h3>
               <p>{producto.descripcion}</p>
@@ -111,7 +118,7 @@ function Producto({
 
             <img
               className="detalle-imagen"
-              src={productoDetalle.imagen}
+              src={obtenerImagen(productoDetalle.imagen)}
               alt={productoDetalle.nombre}
             />
 
