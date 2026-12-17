@@ -227,18 +227,12 @@ function GestionarProductos({
 ) : null}
               </div>
 
-              <button
-                type="button"
-                onClick={async () => {
-                  const guardado = await registrarProducto(
-                    archivoImagenEdicion
-                  );
+    <button type="button" onClick={async () => {
+  const guardado = await editarProducto(archivoImagenEdicion);
 
-                  if (guardado) {
-                    limpiarImagenEdicion();
-                  }
-                }}
-              >
+  if (guardado) {
+    limpiarImagenEdicion();
+   } }}>
                 💾 Guardar cambios
               </button>
 

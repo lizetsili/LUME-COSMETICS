@@ -48,9 +48,7 @@ useEffect(() => {
 
       const productosBD = [...activos, ...desactivados].map((producto) => ({
   ...producto,
-  imagen: producto.imagen
-  ? `http://localhost:3000${producto.imagen}`
-  : '',
+  imagen: producto.imagen || '',
 }));
 
       setProductos(productosBD);
@@ -294,9 +292,7 @@ async function registrarProducto(archivoImagen) {
             ? {
                 ...producto,
                 ...actualizado,
-                imagen: actualizado.imagen
-                  ? `http://localhost:3000${actualizado.imagen}`
-                  : producto.imagen,
+                imagen: actualizado.imagen || producto.imagen,
               }
             : producto
         )
@@ -310,9 +306,7 @@ async function registrarProducto(archivoImagen) {
         ...anterior,
         {
           ...nuevo,
-          imagen: nuevo.imagen
-  ? `http://localhost:3000${nuevo.imagen}`
-  : '',
+          imagen: nuevo.imagen || '',
         },
       ]);
 
