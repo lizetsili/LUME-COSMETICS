@@ -73,7 +73,7 @@ function Producto({
         ) : (
           productosFiltrados.map((producto) => (
             <div className="producto" key={producto.id}>
-              <img src={producto.imagen} alt={producto.nombre} />
+              <img src={`https://lume-cosmetics-backend.onrender.com${producto.imagen}`} alt={producto.nombre}/>
 
               <h3>{producto.nombre}</h3>
               <p>{producto.descripcion}</p>
