@@ -1,5 +1,5 @@
 
-const API_URL = 'http://localhost:3000/usuarios';
+const API_URL = 'https://lume-cosmetics-backend.onrender.com/usuarios';
 
 // REGISTRAR USUARIO
 export async function registrarUsuario(datos) {

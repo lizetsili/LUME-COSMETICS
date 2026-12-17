@@ -1,5 +1,5 @@
 
-const API_URL = 'http://localhost:3000/productos';
+const API_URL = 'https://lume-cosmetics-backend.onrender.com/productos';
 
 // Obtener productos activos
 export async function obtenerProductos() {
