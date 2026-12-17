@@ -25,6 +25,9 @@ TypeOrmModule.forRoot({
   database: process.env.DB_DATABASE,
   entities: [Producto, Usuario, Acceso],
   synchronize: true,
+  ssl: {
+    rejectUnauthorized: true,
+  },
 }),
     ProductosModule,
     UsuariosModule,
