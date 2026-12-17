@@ -23,4 +23,10 @@ export class Usuario {
 
   @Column({ default: true })
   activo: boolean
+
+  @Column({ type: 'varchar', length: 64, nullable: true, select: false })
+  tokenRestablecimientoHash: string | null;
+
+  @Column({ type: 'datetime', nullable: true })
+  tokenRestablecimientoExpira: Date | null;
 }
