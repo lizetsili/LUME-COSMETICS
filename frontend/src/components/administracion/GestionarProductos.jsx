@@ -228,7 +228,7 @@ function GestionarProductos({
               </div>
 
     <button type="button" onClick={async () => {
-  const guardado = await editarProducto(archivoImagenEdicion);
+  const guardado = await registrarProducto(archivoImagenEdicion);
 
   if (guardado) {
     limpiarImagenEdicion();
